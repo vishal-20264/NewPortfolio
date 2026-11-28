@@ -1,6 +1,8 @@
 # Vishal Bharti — Portfolio
 
-Live at **https://vishal-20264.github.io**
+Live at **https://vishal-20264.github.io/NewPortfolio/**
+
+The latest portfolio, with all the projects, images and videos.
 
 A static site (HTML, CSS and JavaScript, no build step), hosted on GitHub Pages.
 
