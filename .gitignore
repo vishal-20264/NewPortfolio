@@ -1,0 +1,13 @@
+# local tools and editor files
+.claude/
+.vscode/
+*.log
+
+# system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# large source media lives outside the site, in "VishalPortfolio - Source Media"
+*.mov
+*-original.mp4

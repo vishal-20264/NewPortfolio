@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human–Food Interaction Workshop — Vishal Bharti</title>
+  <meta name="description"
+    content="Workshop by Vishal Bharti at O.P. Jindal Global University on Human–Food Interaction: exploring the intersection of HCI and gastronomy.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- same light/dark mode and colour palette as the main page -->
+  <script>
+    (function () {
+      var d = document.documentElement, mode = 'light', palette = 'classic';
+      try {
+        var m = localStorage.getItem('vb-theme'), p = localStorage.getItem('vb-palette');
+        if (m === 'light' || m === 'dark') mode = m;
+        else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) mode = 'dark';
+        if (p) palette = p;
+      } catch (e) { }
+      d.setAttribute('data-theme', mode);
+      d.setAttribute('data-palette', palette);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=11.0">
+  <link rel="stylesheet" href="themes.css?v=6.5">
+  <link rel="stylesheet" href="workshop.css?v=2.9">
+</head>
+
+<body class="ws-page">
+
+  <header class="ws-bar">
+    <a class="ws-name" href="index.html">Vishal Bharti<span>.</span></a>
+    <nav class="ws-bar-links">
+      <a href="index.html#workshops"><i class="fas fa-arrow-left" aria-hidden="true"></i> All workshops</a>
+      <button type="button" class="ws-theme" id="wsTheme" aria-label="Switch light or dark mode"><i
+          class="fas fa-circle-half-stroke" aria-hidden="true"></i></button>
+    </nav>
+  </header>
+
+  <main class="ws-main">
+    <!-- ===== WORKSHOP PAGE — edit the text and photos below ===== -->
+    <p class="ws-kicker">Workshop 01</p>
+    <h1 class="ws-title">Human–Food Interaction: Exploring the Intersection of HCI and Gastronomy</h1>
+
+    <div class="ws-meta">
+      <p class="ws-meta-lead">O.P. Jindal Global University</p>
+      <p>Human-Computer Interaction / Tangible User Interfaces / Interactive Prototyping / TouchDesigner /
+        Physical Computing / XR / Projection Mapping</p>
+      <p>Venue: School of Arts and Architecture, O.P. Jindal Global University</p>
+      <p>Collaborators:<br>Dr. Anmol Srivastava<br>Md Zubair</p>
+    </div>
+
+    <div class="ws-text">
+      <p>Conducted a hands-on workshop at the School of Arts and Architecture, O.P. Jindal Global University,
+        introducing students to emerging technologies, interactive prototyping and Tangible User Interface (TUI)
+        design.</p>
+      <p>The workshop explored the intersection of Human-Computer Interaction (HCI), gastronomy and creative
+        technology, demonstrating how XR, projection mapping and physical computing can transform everyday food
+        experiences into interactive, multisensory engagements.</p>
+      <p>Through practical demonstrations using TouchDesigner and physical computing, I showcased how digital
+        systems and physical interactions can come together to create engaging experiences, encouraging
+        participants to explore unconventional applications of technology in design and gastronomy.</p>
+    </div>
+
+    <!-- Photos: the first one is shown large; click any photo to view it full size -->
+    <div class="ws-gallery">
+      <button type="button" class="ws-photo ws-photo--hero">
+        <img src="assets/workshops/jindal/touchdesigner-demo.jpg"
+          alt="Live TouchDesigner demo on the projector, with fruit wired to a Makey Makey on the table">
+      </button>
+      <button type="button" class="ws-photo">
+        <img src="assets/workshops/jindal/xr-session.jpg" alt="Students trying mixed reality headsets in the classroom"
+          loading="lazy">
+      </button>
+      <button type="button" class="ws-photo">
+        <img src="assets/workshops/jindal/makey-makey-demo.jpg"
+          alt="Setting up cucumber and banana slices as touch inputs for a Makey Makey" loading="lazy">
+      </button>
+      <button type="button" class="ws-photo">
+        <img src="assets/workshops/jindal/participants-prototyping.jpg"
+          alt="Helping participants build their own interactive prototype on a laptop" loading="lazy">
+      </button>
+      <button type="button" class="ws-photo">
+        <img src="assets/workshops/jindal/scratch-demo.jpg"
+          alt="Programming fruit interactions in Scratch together with a faculty member" loading="lazy">
+      </button>
+    </div>
+
+    <footer class="ws-foot">
+      <a href="index.html#workshops"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to the portfolio</a>
+      <a href="#top" class="ws-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+    </footer>
+  </main>
+
+  <!-- full-size photo viewer -->
+  <dialog class="ws-viewer" id="wsViewer" aria-label="Photo viewer">
+    <img alt="">
+    <button type="button" class="ws-viewer-btn ws-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"
+        aria-hidden="true"></i></button>
+    <button type="button" class="ws-viewer-btn ws-next" aria-label="Next photo"><i class="fas fa-chevron-right"
+        aria-hidden="true"></i></button>
+    <button type="button" class="ws-viewer-btn ws-close" aria-label="Close"><i class="fas fa-xmark"
+        aria-hidden="true"></i></button>
+  </dialog>
+
+  <script>
+    (function () {
+      // light / dark switch, remembered for the main page too
+      var btn = document.getElementById('wsTheme');
+      btn.addEventListener('click', function () {
+        var d = document.documentElement;
+        var next = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        d.setAttribute('data-theme', next);
+        try { localStorage.setItem('vb-theme', next); } catch (e) { }
+      });
+
+      document.querySelector('.ws-top').addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // photo viewer
+      var viewer = document.getElementById('wsViewer');
+      if (!viewer || !viewer.showModal) return;
+      var big = viewer.querySelector('img');
+      var photos = Array.prototype.slice.call(document.querySelectorAll('.ws-photo img'));
+      var at = 0;
+      function show(i) {
+        at = (i + photos.length) % photos.length;
+        big.src = photos[at].src;
+        big.alt = photos[at].alt;
+      }
+      photos.forEach(function (img, i) {
+        img.parentNode.setAttribute('aria-label', 'View photo: ' + img.alt);
+        img.parentNode.addEventListener('click', function () { show(i); viewer.showModal(); });
+      });
+      viewer.querySelector('.ws-prev').addEventListener('click', function () { show(at - 1); });
+      viewer.querySelector('.ws-next').addEventListener('click', function () { show(at + 1); });
+      viewer.querySelector('.ws-close').addEventListener('click', function () { viewer.close(); });
+      viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+      viewer.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+      });
+    })();
+  </script>
+</body>
+
+</html>

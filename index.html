@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishal Bharti — Innovator | Engineer | Technology Enthusiast</title>
+  <meta name="description"
+    content="Portfolio of Vishal Bharti — HCI researcher, XR developer, and Electronics engineer at IIIT-Delhi.">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Apply saved theme before first paint (prevents a flash of the wrong colours) -->
+  <script>
+    (function () {
+      var d = document.documentElement, mode = 'light', palette = 'classic';
+      try {
+        var m = localStorage.getItem('vb-theme'), p = localStorage.getItem('vb-palette');
+        if (m === 'light' || m === 'dark') mode = m;
+        else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) mode = 'dark';
+        if (p) palette = p;
+      } catch (e) { }
+      d.setAttribute('data-theme', mode);
+      d.setAttribute('data-palette', palette);
+    })();
+  </script>
+  <meta name="theme-color" content="#f5f0eb">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=11.0">
+  <link rel="stylesheet" href="themes.css?v=6.5">
+</head>
+
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <a href="#hero" class="nav-logo">Vishal Bharti</a>
+      <div class="nav-links nav-menu" id="navMenu">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#timeline" class="nav-link">Journey</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Work</a>
+        <a href="#publications" class="nav-link">Publications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="theme-controls" id="themeControls">
+        <button class="theme-btn palette-toggle" id="paletteToggle" aria-label="Choose colour palette"
+          aria-haspopup="true" aria-expanded="false" aria-controls="palettePopover" title="Colour palette">
+          <i class="fas fa-palette"></i><span class="palette-dot"></span>
+        </button>
+        <button class="theme-btn mode-toggle" id="modeToggle" aria-label="Switch to dark mode" title="Day / night">
+          <i class="fas fa-sun"></i><i class="fas fa-moon"></i>
+        </button>
+        <div class="palette-popover" id="palettePopover" role="dialog" aria-label="Appearance">
+          <p class="palette-popover-title">Palette</p>
+          <div class="palette-grid" id="paletteGrid" role="radiogroup" aria-label="Colour palette"></div>
+          <div class="palette-mode-row" role="radiogroup" aria-label="Day or night">
+            <button class="mode-option" data-mode="light" role="radio" aria-checked="false"><i class="fas fa-sun"></i>
+              Day</button>
+            <button class="mode-option" data-mode="dark" role="radio" aria-checked="false"><i class="fas fa-moon"></i>
+              Night</button>
+          </div>
+        </div>
+      </div>
+      <button class="nav-hamburger hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero" id="hero">
+    <!-- Watercolour wash: two greens blending, drawn by initHeroWatercolor() in script.js -->
+    <canvas class="hero-watercolor" id="heroWatercolor" aria-hidden="true"></canvas>
+    <!-- Portrait, bottom right, above the watercolour. Size: --portrait-h in styles.css ("Hero portrait") -->
+    <img class="hero-portrait" id="heroPortrait" src="assets/MyPhoto/VishalBharti_Transparent.png"
+      alt="Illustrated portrait of Vishal Bharti" width="1529" height="2048" decoding="async" fetchpriority="high">
+    <!-- ===== HERO BACKDROP WORDS — edit here =====
+         One word per line:  <span class="hw-word" data-full="FULL FORM">SHORT WORD</span>
+         - The short word is what shows; on hover it turns into data-full (typed in place).
+         - Add a word: copy a line. Remove a word: delete its line.
+         - No positions needed: script.js places every word around the text and the photo.
+         - Write & as &amp;  (e.g. Figma &amp; Illustrator). -->
+    <div class="hero-words" id="heroWords" aria-hidden="true">
+      <!-- HCI & Design -->
+      <span class="hw-word" data-full="Human-Computer Interaction">HCI</span>
+      <span class="hw-word" data-full="Tangible User Interfaces">TUI</span>
+      <span class="hw-word" data-full="User Experience Research and Usability Testing">UXR</span>
+      <span class="hw-word" data-full="Spatial and Extended Reality Design">XR Design</span>
+      <span class="hw-word" data-full="Haptics and Tactile Feedback">Haptics</span>
+      <span class="hw-word" data-full="Rapid Prototyping">Prototyping</span>
+      <span class="hw-word" data-full="Embodied Interaction">Embodied Interaction</span>
+      <span class="hw-word" data-full="Multimodal User Interfaces">Multimodal UI</span>
+
+      <!-- XR & Spatial Hardware -->
+      <span class="hw-word" data-full="Extended Reality">XR</span>
+      <span class="hw-word" data-full="Virtual Reality">VR</span>
+      <span class="hw-word" data-full="Mixed Reality">MR</span>
+      <span class="hw-word" data-full="Augmented Reality">AR</span>
+      <span class="hw-word" data-full="Spatial Computing">Spatial Computing</span>
+      <span class="hw-word" data-full="Meta Quest 3">Quest 3</span>
+      <span class="hw-word" data-full="HTC Vive">HTC Vive</span>
+      <span class="hw-word" data-full="Microsoft HoloLens 2">HoloLens 2</span>
+      <span class="hw-word" data-full="Open Extended Reality Standard">OpenXR</span>
+      <span class="hw-word" data-full="Kinect, Intel RealSense, and Light Detection and Ranging Depth Sensing">RGB-D &amp; LiDAR</span>
+      <span class="hw-word" data-full="Hand Tracking and Gesture Recognition">Hand Tracking</span>
+      <span class="hw-word" data-full="Mixed Reality Passthrough and Scene Understanding">MR Passthrough</span>
+      <span class="hw-word" data-full="Cross-Reality Systems">Cross-Reality</span>
+
+      <!-- Physical Computing & Embedded -->
+      <span class="hw-word" data-full="Embedded Electronics">Electronics</span>
+      <span class="hw-word" data-full="Microcontroller Units">MCU</span>
+      <span class="hw-word" data-full="Single-Board Computers">SBC</span>
+      <span class="hw-word" data-full="Raspberry Pi Zero, Raspberry Pi 4, Raspberry Pi 5">RPi Zero, RPi 4, RPi 5</span>
+      <span class="hw-word" data-full="Espressif ESP32">ESP32</span>
+      <span class="hw-word" data-full="Arduino Microcontrollers">Arduino</span>
+      <span class="hw-word" data-full="Force-Sensitive Resistors">FSR</span>
+      <span class="hw-word" data-full="Capacitive Touch Sensing">Capacitive Sensing</span>
+      <span class="hw-word" data-full="Near Field Communication">NFC</span>
+      <span class="hw-word" data-full="Radio-Frequency Identification">RFID</span>
+      <!-- <span class="hw-word" data-full="Inter-Integrated Circuit, Serial Peripheral Interface, and Universal Asynchronous Receiver-Transmitter">I2C, SPI, UART</span> -->
+      <span class="hw-word" data-full="Open Sound Control">OSC</span>
+      <span class="hw-word" data-full="Printed Circuit Board and Custom Electronic Fabrication">PCB Design</span>
+
+      <!-- Creative Coding & AI -->
+      <span class="hw-word" data-full="Unity Engine">Unity</span>
+      <span class="hw-word" data-full="TouchDesigner">TD</span>
+      <span class="hw-word" data-full="Processing.org">Processing</span>
+      <span class="hw-word" data-full="Generative Artificial Intelligence">GenAI</span>
+      <span class="hw-word" data-full="StreamDiffusion">SD</span>
+      <!-- <span class="hw-word" data-full="C Sharp, C++, and Python Programming">C#, C++, Python</span> -->
+      <!-- <span class="hw-word" data-full="OpenGL Shading Language">GLSL</span> -->
+      <!-- <span class="hw-word" data-full="High-Level Shader Language">HLSL</span> -->
+      <!-- <span class="hw-word" data-full="Computer Vision">CV</span> -->
+      <span class="hw-word" data-full="Open Source Computer Vision Library">OpenCV</span>
+      <span class="hw-word" data-full="Google MediaPipe">MediaPipe</span>
+      <span class="hw-word" data-full="Edge Artificial Intelligence">Edge AI</span>
+      <span class="hw-word" data-full="Automatic Speech Recognition">ASR</span>
+
+      <!-- Audio, 3D & Fabrication -->
+      <span class="hw-word" data-full="Ableton Live Digital Audio Workstation">Ableton Live</span>
+      <span class="hw-word" data-full="Digital Audio Workstation">DAW</span>
+      <span class="hw-word" data-full="Musical Instrument Digital Interface">MIDI</span>
+      <span class="hw-word" data-full="Spatial Augmented Reality and Projection Mapping">Projection Mapping</span>
+      <span class="hw-word" data-full="Blender 3D and Animation">Blender</span>
+      <span class="hw-word" data-full="Adobe Substance 3D Painter and Sampler">Substance 3D</span>
+      <span class="hw-word" data-full="3D Printing and Laser Cutting Fabrication">Digital Fabrication</span>
+      <span class="hw-word" data-full="Figma UI Design and Adobe Illustrator">Figma &amp; Illustrator</span>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-greeting" id="heroGreeting"><span class="greeting-text typewriter-text"></span><span
+          class="greeting-cursor typewriter-cursor" aria-hidden="true"></span></p>
+      <h1 class="hero-title" id="heroTitle"
+        aria-label="Vishal Bharti — Creative Technologist, Embedded Systems Engineer, Interaction Designer, XR Developer, HCI Researcher, Physical Computing Developer and Creative AI Developer">
+        <span class="title-typewriter-text" id="typewriterWord" aria-hidden="true"></span><span
+          class="title-cursor typewriter-cursor" aria-hidden="true"></span>
+      </h1>
+      <p class="hero-role-desc" id="heroRoleDesc" aria-hidden="true"><span class="role-desc-layer"></span></p>
+      <div class="hero-social">
+        <a href="mailto:vishal20264@iiitd.ac.in" aria-label="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/vishal20264/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/vishal-20264" target="_blank" rel="noopener" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.instagram.com/_.vishalbharti._" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">Explore My Work</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <!-- On desktop the section stays in place while you scroll: each step of the mouse wheel moves to the
+       next chapter and the words after "Get to Know" change (about.js). On tablets and phones the
+       chapters are simply listed one after another.
+       TO EDIT: each chapter is one <article class="about-chapter">, and its title word is the
+       <em class="about-word"> in the same position. Keep the two lists in the same order. -->
+  <section class="section about-section" id="about">
+    <div class="about-pin">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label"
+          style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">01</span>
+        <h2 class="section-title">Get to Know <span class="about-rotator"><em
+              class="about-word is-active">Me</em><em class="about-word" aria-hidden="true">My Background</em><em
+              class="about-word" aria-hidden="true">How I Think</em><em class="about-word" aria-hidden="true">What Excites Me</em></span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text animate-on-scroll">
+          <div class="about-chapters">
+            <article class="about-chapter is-active">
+              <h3 class="about-chapter-title">Get to know me</h3>
+              <p>
+                I’m a <strong>Creative Technologist and Researcher</strong> designing interfaces you can feel and
+                environments you can explore. I blend <strong>physical computing</strong>, <strong>spatial
+                technology</strong>, and <strong>generative AI</strong> to craft experiences that blur the line
+                between the physical and digital worlds.
+              </p>
+            </article>
+
+            <article class="about-chapter">
+              <h3 class="about-chapter-title">Get to know my background</h3>
+              <p>
+                My foundation is in <strong>Electronics and Communication Engineering</strong>, which gave me a deep,
+                fundamental understanding of how hardware operates—from raw sensor data to circuit design. But over
+                time, I realized I didn't just want to build circuits; I wanted to explore how people interact with
+                them.
+              </p>
+              <p>
+                This curiosity led me to the <strong>Human-Centered Design department at IIIT-Delhi</strong>, where I
+                currently work as a <strong>Research Associate</strong>. Transitioning from traditional engineering to
+                HCI allowed me to stop treating technology merely as a utility and start treating it as a medium.
+                Today, I use my technical background as a toolkit to ask better questions about usability,
+                embodiment, and human experience.
+              </p>
+            </article>
+
+            <article class="about-chapter">
+              <h3 class="about-chapter-title">Get to know how I think</h3>
+              <p>
+                I approach technology as a <strong>tinkerer and an investigator</strong>. I am fascinated by the
+                "what ifs" of interaction: What if a wooden surface could become a touch interface? What if a VR
+                environment could respond to a physical object in your hand?
+              </p>
+              <p>
+                My design process is deeply <strong>experimental</strong> and inherently
+                <strong>multidisciplinary</strong>. I don’t limit myself to a single software stack or hardware
+                platform. Whether I am soldering a custom sensor array, routing spatial audio, or writing shaders for
+                a Mixed Reality headset, I focus on the holistic experience. I learn whatever tool is necessary to
+                take an idea from a sketch to a working, interactive artifact.
+              </p>
+            </article>
+
+            <article class="about-chapter">
+              <h3 class="about-chapter-title">Get to know what excites me</h3>
+              <p>
+                I am energized by the messiness of physical computing and the limitless scale of spatial
+                environments. I love the exact moment when a physical action—like touching a conductive thread or
+                moving a tangible block—triggers a seamless digital response in real-time.
+              </p>
+              <p>
+                I am actively exploring <strong>embodied interaction</strong>, <strong>multimodal AI</strong>, and
+                <strong>cross-reality systems</strong>. More than just playing with emerging tech, I am excited by the
+                challenge of making complex systems—like computer vision and generative AI—feel intuitive,
+                invisible, and genuinely magical for the end user.
+              </p>
+            </article>
+          </div>
+        </div>
+        <!-- Collage of number cards in mixed sizes, with a role badge on top and a CV link at the bottom.
+             Each card: number (data-target), label, and bullet points in the top-right corner (stat-points). -->
+        <div class="about-collage" id="aboutCollage">
+          <span class="collage-block block-a collage-badge">Research Associate &bull; IIIT-Delhi</span>
+
+          <!-- bento collage of project photos behind the card. TO CHANGE: swap an <img> src
+               (any project cover from projects.js works); keep four images. -->
+          <a class="about-tile tile-solid tile-has-bento t-s1" href="#projects">
+            <span class="tile-bento" aria-hidden="true">
+              <img src="https://drive.google.com/thumbnail?id=1vC_777ZN5Ks21djpHqC2osRsUYrNajxL&amp;sz=w800" alt="" loading="lazy" referrerpolicy="no-referrer">
+              <img src="assets/projects/Drapes%20of%20Past/drapes-temple.jpg" alt="" loading="lazy">
+              <img src="https://drive.google.com/thumbnail?id=1FgjTyyI8YNeYVKZrEltMg-IpgbM-HU9f&amp;sz=w600" alt="" loading="lazy" referrerpolicy="no-referrer">
+              <img src="https://drive.google.com/thumbnail?id=197H-08P39fql_ZgF0-0ydeqx-jPfVzmR&amp;sz=w800" alt="" loading="lazy" referrerpolicy="no-referrer">
+            </span>
+            <span class="stat-number count-up" data-target="12">0</span>
+            <span class="stat-label">Research Projects</span>
+            <ul class="stat-points">
+              <li>Extended Reality</li>
+              <li>Tangible User Interfaces</li>
+              <li>Embedded Systems</li>
+            </ul>
+          </a>
+
+          <a class="about-tile tile-soft tile-photo photo-siggraph t-s2" href="#publications">
+            <span class="stat-number count-up" data-target="3">0</span>
+            <span class="stat-label">Publications</span>
+            <ul class="stat-points">
+              <li>IEEE VR</li>
+              <li>SIGGRAPH Asia</li>
+            </ul>
+          </a>
+
+          <!-- photo card: the background picture is set in styles.css ("photo-hackathon") -->
+          <a class="about-tile tile-card tile-photo photo-hackathon t-s3" href="#hackathons">
+            <span class="stat-number count-up" data-target="4">0</span>
+            <span class="stat-label">hackathons</span>
+            <ul class="stat-points">
+              <li>DJX</li>
+              <li>Devstudio 2026 by Logitech</li>
+              <li>XRCC'26</li>
+              <li>Lenslist Community Challenge</li>
+            </ul>
+          </a>
+
+          <a class="about-tile tile-outline tile-photo photo-workshop t-s4" href="#workshops">
+            <span class="stat-number count-up" data-target="2">0</span>
+            <span class="stat-label">Workshops Led</span>
+            <ul class="stat-points">
+              <li>Mixed Reality</li>
+              <li>Physical Computing</li>
+            </ul>
+          </a>
+
+          <a class="collage-block block-b collage-cv"
+            href="assets/resume/Vishal-Bharti-Resume.pdf"
+            target="_blank" rel="noopener">Download CV <svg class="cv-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHAT I DO (hanging polaroids) ====================
+       Each card hangs from a thread with a binder clip. whatido.js makes them swing; hold a card
+       and pull to stretch its thread. Without JavaScript they simply hang in a row.
+       TO EDIT a card: change its icon (fa-...), text (<p>) and title (<h3>). -->
+  <section class="section wid-section" id="whatido">
+    <div class="container">
+      <div class="section-header wid-head animate-on-scroll">
+        <div>
+          <span class="section-label"
+            style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">02</span>
+          <h2 class="section-title">What I <em>Do</em></h2>
+        </div>
+      </div>
+    </div>
+    <div class="wid-stage" id="widStage">
+      <article class="wid-card">
+        <span class="wid-clip" aria-hidden="true"><svg viewBox="0 0 40 52"><defs><linearGradient id="widClipBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c6066"/><stop offset="0.45" stop-color="#34373c"/><stop offset="1" stop-color="#1b1d20"/></linearGradient></defs><circle cx="20" cy="5" r="3.3" fill="none" stroke="#e3e5e8" stroke-width="1.7"/><path d="M10 26C9 17 14 11.5 20 8.4M30 26C31 17 26 11.5 20 8.4" fill="none" stroke="#e3e5e8" stroke-width="2.1" stroke-linecap="round"/><path d="M13.6 26c-.4-6.6 2.4-11 6.4-13.6M26.4 26c.4-6.6-2.4-11-6.4-13.6" fill="none" stroke="#a9aeb5" stroke-width="1.5" stroke-linecap="round"/><path d="M6 25.5h28l3.2 21.5H2.8z" fill="url(#widClipBody)" stroke="#16181a" stroke-width=".8"/><path d="M5.2 23.6h29.6v3.4H5.2z" fill="#b8bcc2" stroke="#6d7279" stroke-width=".6"/><path d="M4 45.6h32" stroke="#0e0f10" stroke-width="1.4"/><path d="M8 29.5h24" stroke="#7d838b" stroke-width=".7" opacity=".7"/></svg></span>
+        <div class="wid-photo">
+          <i class="fas fa-vr-cardboard" aria-hidden="true"></i>
+          <p>Developing complex AR, VR, and cross-reality systems. I build spatial computing pipelines that merge physical environments with real-time 3D rendering for high-fidelity, interactive simulations.</p>
+        </div>
+        <h3 class="wid-caption">Mixed Reality Experiences</h3>
+      </article>
+      <article class="wid-card">
+        <span class="wid-clip" aria-hidden="true"><svg viewBox="0 0 40 52"><circle cx="20" cy="5" r="3.3" fill="none" stroke="#e3e5e8" stroke-width="1.7"/><path d="M10 26C9 17 14 11.5 20 8.4M30 26C31 17 26 11.5 20 8.4" fill="none" stroke="#e3e5e8" stroke-width="2.1" stroke-linecap="round"/><path d="M13.6 26c-.4-6.6 2.4-11 6.4-13.6M26.4 26c.4-6.6-2.4-11-6.4-13.6" fill="none" stroke="#a9aeb5" stroke-width="1.5" stroke-linecap="round"/><path d="M6 25.5h28l3.2 21.5H2.8z" fill="url(#widClipBody)" stroke="#16181a" stroke-width=".8"/><path d="M5.2 23.6h29.6v3.4H5.2z" fill="#b8bcc2" stroke="#6d7279" stroke-width=".6"/><path d="M4 45.6h32" stroke="#0e0f10" stroke-width="1.4"/><path d="M8 29.5h24" stroke="#7d838b" stroke-width=".7" opacity=".7"/></svg></span>
+        <div class="wid-photo">
+          <i class="fas fa-hand-pointer" aria-hidden="true"></i>
+          <p>Creating physical interfaces driven by human biomechanics. I transform everyday surfaces into responsive digital inputs using advanced sensing techniques, haptics, and spatial tracking.</p>
+        </div>
+        <h3 class="wid-caption">Embodied Interaction Design</h3>
+      </article>
+      <article class="wid-card">
+        <span class="wid-clip" aria-hidden="true"><svg viewBox="0 0 40 52"><circle cx="20" cy="5" r="3.3" fill="none" stroke="#e3e5e8" stroke-width="1.7"/><path d="M10 26C9 17 14 11.5 20 8.4M30 26C31 17 26 11.5 20 8.4" fill="none" stroke="#e3e5e8" stroke-width="2.1" stroke-linecap="round"/><path d="M13.6 26c-.4-6.6 2.4-11 6.4-13.6M26.4 26c.4-6.6-2.4-11-6.4-13.6" fill="none" stroke="#a9aeb5" stroke-width="1.5" stroke-linecap="round"/><path d="M6 25.5h28l3.2 21.5H2.8z" fill="url(#widClipBody)" stroke="#16181a" stroke-width=".8"/><path d="M5.2 23.6h29.6v3.4H5.2z" fill="#b8bcc2" stroke="#6d7279" stroke-width=".6"/><path d="M4 45.6h32" stroke="#0e0f10" stroke-width="1.4"/><path d="M8 29.5h24" stroke="#7d838b" stroke-width=".7" opacity=".7"/></svg></span>
+        <div class="wid-photo">
+          <i class="fas fa-microchip" aria-hidden="true"></i>
+          <p>Rapid prototyping functional hardware brick by brick. I combine microcontrollers, digital fabrication, and I/O communication protocols to build robust, interactive physical computing prototypes.</p>
+        </div>
+        <h3 class="wid-caption">Hardware &amp; Rapid Prototyping</h3>
+      </article>
+      <article class="wid-card">
+        <span class="wid-clip" aria-hidden="true"><svg viewBox="0 0 40 52"><circle cx="20" cy="5" r="3.3" fill="none" stroke="#e3e5e8" stroke-width="1.7"/><path d="M10 26C9 17 14 11.5 20 8.4M30 26C31 17 26 11.5 20 8.4" fill="none" stroke="#e3e5e8" stroke-width="2.1" stroke-linecap="round"/><path d="M13.6 26c-.4-6.6 2.4-11 6.4-13.6M26.4 26c.4-6.6-2.4-11-6.4-13.6" fill="none" stroke="#a9aeb5" stroke-width="1.5" stroke-linecap="round"/><path d="M6 25.5h28l3.2 21.5H2.8z" fill="url(#widClipBody)" stroke="#16181a" stroke-width=".8"/><path d="M5.2 23.6h29.6v3.4H5.2z" fill="#b8bcc2" stroke="#6d7279" stroke-width=".6"/><path d="M4 45.6h32" stroke="#0e0f10" stroke-width="1.4"/><path d="M8 29.5h24" stroke="#7d838b" stroke-width=".7" opacity=".7"/></svg></span>
+        <div class="wid-photo">
+          <i class="fas fa-users" aria-hidden="true"></i>
+          <p>Conducting methodical user evaluations and usability testing. I analyze qualitative and quantitative behavioral data to iteratively refine experimental interfaces and author academic research.</p>
+        </div>
+        <h3 class="wid-caption">Human-Computer Interaction</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== CAREER TIMELINE ==================== -->
+  <section class="section" id="timeline">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label"
+          style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">03</span>
+        <h2 class="section-title">My <em>Journey</em></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2021 — Present</span>
+            <h3>IIIT-Delhi</h3>
+            <p style="font-weight:600;color:var(--accent-blue);margin-bottom:0.5rem;font-size:0.875rem;">B.Tech in
+              Electronics &amp; Communication Engineering</p>
+            <p>Pursuing a degree focused on HCI, Tangible User Interfaces, and Mixed Reality. Hands-on experience in
+              designing and prototyping electronic circuits, and conducting published research.</p>
+          </div>
+        </div>
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2024 — Present</span>
+            <h3>CI Lab, IIIT-Delhi</h3>
+            <p style="font-weight:600;color:var(--accent-blue);margin-bottom:0.5rem;font-size:0.875rem;">Research
+              Associate</p>
+            <p>Currently working on XR Sand Model — a VR-interfaced Augmented Reality Sand Table for Immersive
+              Holographic Mission Planning. Funded by IHFC CIC IIITD.</p>
+          </div>
+        </div>
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2024</span>
+            <h3>Digital Jalebi</h3>
+            <p style="font-weight:600;color:var(--accent-blue);margin-bottom:0.5rem;font-size:0.875rem;">Intern</p>
+            <p>Worked on creative technology projects, exploring the intersection of design, electronics, and
+              interactive experiences.</p>
+          </div>
+        </div>
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2023 — 2024</span>
+            <h3>CI Lab, IIIT-Delhi</h3>
+            <p style="font-weight:600;color:var(--accent-blue);margin-bottom:0.5rem;font-size:0.875rem;">Research Intern
+            </p>
+            <p>Contributed to multiple research projects in HCI and tangible user interfaces, resulting in published
+              papers and innovative prototypes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section class="section" id="experience" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label"
+          style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">04</span>
+        <h2 class="section-title">Experience</h2>
+      </div>
+      <div class="experience-grid animate-on-scroll" data-stagger="0.15">
+        <div class="experience-card">
+          <p class="experience-role">Research Associate</p>
+          <p class="experience-company">CI Lab, IIIT-Delhi</p>
+          <p class="experience-duration"><i class="fas fa-calendar-alt"></i> 2024 — Present</p>
+          <p class="experience-description">Working on XR Sand Model — a VR-interfaced Augmented Reality Sand Table for
+            Immersive Holographic Mission Planning. Funded by IHFC CIC IIITD. Leading research in spatial computing and
+            defense technology applications.</p>
+          <div class="experience-tags">
+            <span class="tag">XR</span>
+            <span class="tag">AR/VR</span>
+            <span class="tag">Sand Table</span>
+            <span class="tag">Defense Tech</span>
+          </div>
+        </div>
+        <div class="experience-card">
+          <p class="experience-role">Intern</p>
+          <p class="experience-company">Digital Jalebi</p>
+          <p class="experience-duration"><i class="fas fa-calendar-alt"></i> 2024</p>
+          <p class="experience-description">Explored creative technology at the intersection of design, electronics, and
+            interactive media. Contributed to projects combining art and technology for immersive experiences.</p>
+          <div class="experience-tags">
+            <span class="tag">Creative Tech</span>
+            <span class="tag">Design</span>
+            <span class="tag">Interactive Media</span>
+          </div>
+        </div>
+        <div class="experience-card">
+          <p class="experience-role">Research Intern</p>
+          <p class="experience-company">CI Lab, IIIT-Delhi</p>
+          <p class="experience-duration"><i class="fas fa-calendar-alt"></i> 2023 — 2024</p>
+          <p class="experience-description">Conducted research in Human-Computer Interaction and Tangible User
+            Interfaces. Contributed to published papers including Curtain UI and Boxcraft, and developed novel
+            interactive prototypes.</p>
+          <div class="experience-tags">
+            <span class="tag">HCI</span>
+            <span class="tag">TUI</span>
+            <span class="tag">Research</span>
+            <span class="tag">Published</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS: TOOLS OF MY TRADE (physics sandbox) ==================== -->
+  <section class="section tools-section" id="skills">
+    <div class="container">
+      <div class="tools-head">
+        <div class="tools-head-main">
+          <span class="tools-num">05</span>
+          <h2 class="section-title tools-title">Tools of My <em>Trade</em></h2>
+          <!-- <p class="tools-intro">An interactive sandbox of the hardware, software, and design frameworks I use to bridge
+            physical and digital spaces. Grab, toss, or explore the stack that powers my prototyping, XR, and HCI
+            research.</p> -->
+        </div>
+        <p class="tools-hint">Drag, toss, or <button type="button" class="tools-sort" id="toolsSort"
+            aria-label="Sort the tags by colour">sort</button></p>
+      </div>
+    </div>
+
+    <!-- ===== TOOL TAGS — edit here =====
+         One tag per line:  <span class="tool-tag" data-group="GROUP">LABEL</span>
+         GROUP sets the colour: hci (blue), hw (green), xr (violet), code (ochre), make (rose).
+         Add a tag: copy a line. Remove a tag: delete its line. tools.js drops them into the pile.
+         Write & as &amp; -->
+    <div class="tools-sandbox" id="toolsSandbox">
+      <!-- Blue: HCI / Design -->
+      <span class="tool-tag" data-group="hci">TUI</span>
+      <span class="tool-tag" data-group="hci">HCI</span>
+      <span class="tool-tag" data-group="hci">UXR</span>
+      <span class="tool-tag" data-group="hci">Embodied Interaction</span>
+      <span class="tool-tag" data-group="hci">Multimodal UI</span>
+      <span class="tool-tag" data-group="hci">Haptics</span>
+
+      <!-- Green: Hardware -->
+      <span class="tool-tag" data-group="hw">ESP32</span>
+      <span class="tool-tag" data-group="hw">Electronics</span>
+      <span class="tool-tag" data-group="hw">Raspberry Pi</span>
+      <span class="tool-tag" data-group="hw">SBCs</span>
+      <span class="tool-tag" data-group="hw">Sensors</span>
+      <span class="tool-tag" data-group="hw">MCUs</span>
+      <span class="tool-tag" data-group="hw">ESP32</span>
+      <span class="tool-tag" data-group="hw">Arduino Boards</span>
+
+      <!-- Violet: XR -->
+      <span class="tool-tag" data-group="xr">XR Design</span>
+      <span class="tool-tag" data-group="xr">VR</span>
+      <span class="tool-tag" data-group="xr">MR</span>
+      <span class="tool-tag" data-group="xr">AR</span>
+      <span class="tool-tag" data-group="xr">HTC Vive</span>
+      <span class="tool-tag" data-group="xr">Hololense 2</span>
+      <span class="tool-tag" data-group="xr">Meta Quest 3</span>
+
+
+      <!-- Ochre: Logic / Engines -->
+      <span class="tool-tag" data-group="code">Gen AI</span>
+      <span class="tool-tag" data-group="code">Unity</span>
+      <span class="tool-tag" data-group="code">TouchDesigner</span>
+      <span class="tool-tag" data-group="code">Processing</span>
+      <span class="tool-tag" data-group="code">Python</span>
+      <span class="tool-tag" data-group="code">StreamDiffusion</span>
+      <span class="tool-tag" data-group="code">Computer Vision</span>
+
+      <!-- Rose: Fabrication / 3D / Audio -->
+      <span class="tool-tag" data-group="make">Projection Mapping</span>
+      <span class="tool-tag" data-group="make">Ableton Live</span>
+      <span class="tool-tag" data-group="make">MIDI</span>
+      <span class="tool-tag" data-group="make">Blender</span>
+      <span class="tool-tag" data-group="make">Substance 3D</span>
+      <span class="tool-tag" data-group="make">Digital Fabrication</span>
+      <span class="tool-tag" data-group="make">Figma</span>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS / THINGS I'VE BUILT ==================== -->
+  <section class="section projects-section" id="projects" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label"
+          style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">06</span>
+        <h2 class="section-title">Things I've <em>Built</em></h2>
+      </div>
+    </div>
+    <div class="container">
+      <div class="project-filters animate-on-scroll" id="projectFilters" role="tablist" aria-label="Filter projects"></div>
+    </div>
+    <div class="container" style="position:relative;">
+      <div class="projects-scroll-wrapper projects-scroll">
+        <!-- Cards are generated from projects.js — edit that file to add projects, images and videos -->
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PUBLICATIONS ==================== -->
+  <section class="section" id="publications">
+    <div class="container">
+      <div class="section-header-bar animate-on-scroll">
+        <div class="accent-bar"></div>
+        <div>
+          <span class="bar-subtitle">Research &amp; Writing</span>
+          <h2 class="bar-title">Published Works</h2>
+        </div>
+      </div>
+      <!-- Paper details from the publisher records (IEEE Xplore, ACM Digital Library) -->
+      <div class="publications-list animate-on-scroll" data-stagger="0.2">
+        <article class="publication-card">
+          <div class="publication-meta">
+            <span class="publication-year">2026</span>
+            <span class="publication-venue">IEEE VR 2026</span>
+          </div>
+          <h3 class="publication-title">A Tangible Mixed Reality System for 3D Modeling</h3>
+          <!-- <p class="publication-authors">Mohd Zubair, <strong>Vishal Bharti</strong>, Anmol Srivastava</p> -->
+          <p class="publication-abstract">A research demo of BoxCraft, a tangible mixed reality system for intuitive 3D
+            modeling: users create and edit models in MR space with physical tokens that carry visual overlays for
+            instant spatial feedback. A participatory design workshop (n=6) and an exploratory user study (n=7) found
+            that beginners preferred the tangible tokens over controllers and traditional CAD tools for their
+            intuitiveness, despite a longer initial learning phase.</p>
+          <div class="publication-links">
+            <a href="https://doi.org/10.1109/VRW70859.2026.00374" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> DOI: 10.1109/VRW70859.2026.00374
+            </a>
+          </div>
+        </article>
+
+        <article class="publication-card">
+          <div class="publication-meta">
+            <span class="publication-year">2026</span>
+            <span class="publication-venue">IEEE VR 2026 </span>
+          </div>
+          <h3 class="publication-title">BoxCraft: Tangible Mixed Reality for CAD Modelling</h3>
+          <!-- <p class="publication-authors">Mohd Zubair, <strong>Vishal Bharti</strong>, Anmol Srivastava</p> -->
+          <p class="publication-abstract">BoxCraft helps beginners with 3D CAD modelling through phygital interaction,
+            offering two interfaces: VR controllers and tangible tokens. After a participatory design workshop (n=6), a
+            comparative user study (n=7, SUS and Raw NASA-TLX) showed the controllers were faster with a lower
+            workload, while the tangible tokens reduced CAD complexity and gave higher conceptual clarity, making them
+            promising for early-stage modelling.</p>
+          <div class="publication-links">
+            <a href="https://doi.org/10.1109/VRW70859.2026.00202" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> DOI: 10.1109/VRW70859.2026.00202
+            </a>
+          </div>
+        </article>
+
+        <article class="publication-card">
+          <div class="publication-meta">
+            <span class="publication-year">2024</span>
+            <span class="publication-venue">SIGGRAPH Asia 2024</span>
+          </div>
+          <h3 class="publication-title">Curtain UI: Augmenting Curtains for Tangible Interactions</h3>
+          <!-- <p class="publication-authors">Pranshu Anand, <strong>Vishal Bharti</strong>, Anmol Srivastava</p> -->
+          <p class="publication-abstract">Everyday curtains are turned into touch-sensitive surfaces with capacitive
+            sensing, so physical manipulation and gestures can control lights, fans and other smart-home appliances.
+            The work shows interactive curtains are technically feasible and opens the way for Curtain UIs as a medium
+            for tangible, embodied and embedded interaction in ubiquitous computing.</p>
+          <div class="publication-links">
+            <a href="https://doi.org/10.1145/3681756.3697935" target="_blank" rel="noopener">
+              <i class="fas fa-external-link-alt"></i> DOI: 10.1145/3681756.3697935
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+ <!-- ==================== HACKATHONS ==================== -->
+  <section class="section" id="hackathons" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label"
+          style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">08</span>
+        <h2 class="section-title">Hackathons &amp; <em>Competitions</em></h2>
+      </div>
+      <div class="hackathons-grid animate-on-scroll" data-stagger="0.1">
+        <div class="hackathon-card">
+          <div class="hackathon-badge">🥉</div>
+          <div class="hackathon-info">
+            <h3>DJX</h3>
+            <p class="hackathon-placement">3rd Place Winner</p>
+            <p>Secured third place for designing and prototyping an interactive creative technology experience under tight time constraints.</p>
+          </div>
+        </div>
+        <div class="hackathon-card">
+          <div class="hackathon-badge">🏆</div>
+          <div class="hackathon-info">
+            <h3>DevStudio 2026 by Logitech</h3>
+            <p class="hackathon-placement">Finalist</p>
+            <p>Selected as a finalist for building <em>MX Read</em>, a mixed-reality reading assistant integrating Meta Quest 3 and the Logitech MX Ink stylus.</p>
+          </div>
+        </div>
+        <div class="hackathon-card">
+          <div class="hackathon-badge">🏆</div>
+          <div class="hackathon-info">
+            <h3>XRCC'26</h3>
+            <p class="hackathon-placement">Finalist</p>
+            <p>Advanced to the finals of the XR Creative Challenge by showcasing an original spatial computing and mixed reality prototype.</p>
+          </div>
+        </div>
+        <div class="hackathon-card">
+          <div class="hackathon-badge">🌟</div>
+          <div class="hackathon-info">
+            <h3>Lenslist Community Challenge</h3>
+            <p class="hackathon-placement">Participant</p>
+            <p>Designed and submitted an interactive augmented reality lens exploring real-time face and spatial tracking.</p>
+          </div>
+        </div>
+        <div class="hackathon-card">
+          <div class="hackathon-badge">🥽</div>
+          <div class="hackathon-info">
+            <h3>Meta VR Start Developer Competition 2026</h3>
+            <p class="hackathon-placement">Participant</p>
+            <p>Developed and submitted an original virtual reality experience built for Meta Quest 3 and Horizon OS.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WORKSHOPS ==================== -->
+  <section class="section" id="workshops">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label"
+          style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">09</span>
+        <h2 class="section-title">Workshops <em>Led</em></h2>
+      </div>
+      <div class="workshops-grid animate-on-scroll" data-stagger="0.15">
+        <!-- Workshop 01: the card opens its own page (workshop-human-food.html) -->
+        <a class="workshop-card workshop-link" href="workshop-human-food.html">
+          <span class="workshop-cover">
+            <img src="assets/workshops/jindal/touchdesigner-demo.jpg"
+              alt="Live TouchDesigner demo with fruit wired to a Makey Makey board" loading="lazy">
+          </span>
+          <span class="workshop-body">
+            <span class="workshop-num">Workshop 01</span>
+            <h3>O.P. Jindal Global University</h3>
+            <span class="workshop-title">Human–Food Interaction: Exploring the Intersection of HCI and Gastronomy</span>
+            <span class="workshop-more">View workshop <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="testimonials-stack-container" id="testimonialsStack">
+      <div class="testimonials-sticky-viewport" id="testimonialsSticky">
+        <div class="container testimonials-header-container">
+          <div class="section-header">
+            <span class="section-label"
+              style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">10</span>
+            <h2 class="section-title">Kind <em>Words</em></h2>
+          </div>
+        </div>
+
+        <div class="testimonials-deck-wrapper">
+          <div class="testimonials-deck" id="testimonialsDeck">
+            <!-- Card 1 -->
+            <div class="testimonial-card-stack-item" data-index="0">
+              <div class="testimonial-card">
+                <div class="testimonial-quote-mark">"</div>
+                <p class="testimonial-text">Vishal's creativity and technical expertise are truly impressive. He has an
+                  exceptional ability to translate abstract ideas into impactful, tangible solutions that push the
+                  boundaries of what's possible.</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">AS</div>
+                  <div>
+                    <p class="testimonial-name">Anmol Srivastav</p>
+                    <p class="testimonial-role">Mentor, CI Lab, Assistant Professor, IIIT Delhi</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="testimonial-card-stack-item" data-index="1">
+              <div class="testimonial-card">
+                <div class="testimonial-quote-mark">"</div>
+                <p class="testimonial-text">A dedicated and innovative student who brings a unique perspective to every
+                  project. Vishal's work in HCI and tangible interfaces demonstrates remarkable depth of thought and
+                  technical skill.</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">JS</div>
+                  <div>
+                    <p class="testimonial-name">Jainendra Shukla</p>
+                    <p class="testimonial-role">HMI Lab, Assistant Professor, IIIT-Delhi</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="testimonial-card-stack-item" data-index="2">
+              <div class="testimonial-card">
+                <div class="testimonial-quote-mark">"</div>
+                <p class="testimonial-text">Vishal consistently demonstrates a strong work ethic and an eagerness to
+                  learn. His contributions to our projects have been invaluable, and he always brings fresh, creative
+                  approaches to complex problems.</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">KM</div>
+                  <div>
+                    <p class="testimonial-name">Kalpana Ma'am</p>
+                    <p class="testimonial-role">ETiDM lab, Assistant Professor, IIIT-Delhi</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="testimonial-card-stack-item" data-index="3">
+              <div class="testimonial-card">
+                <div class="testimonial-quote-mark">"</div>
+                <p class="testimonial-text">An outstanding contributor to our community. Vishal's passion for technology
+                  and his ability to connect with people make him a remarkable individual to work with on creative and
+                  technical projects.</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">NK</div>
+                  <div>
+                    <p class="testimonial-name">Nikita</p>
+                    <p class="testimonial-role">CDNM Executive</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESUME ==================== -->
+  <section class="section resume-section" id="resume" style="text-align:center;">
+    <div class="container">
+      <div class="animate-on-scroll">
+        <h2 class="section-title" style="display:inline-block;">Want the full picture?</h2>
+        <p class="resume-cta-text">Download my resume for a comprehensive overview of my experience, projects, and
+          skills.</p>
+        <a href="assets/resume/Vishal-Bharti-Resume.pdf"
+          target="_blank" rel="noopener" class="btn btn-primary">
+          <i class="fas fa-download"></i>
+          <span>Download My Resume</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section" id="contact" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label"
+          style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-warm);letter-spacing:0.1em;">11</span>
+        <h2 class="section-title">Get in <em>Touch</em></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info animate-on-scroll">
+          <p style="font-size:var(--fs-body);color:var(--text-secondary);margin-bottom:2rem;">I'd love to hear from you!
+            Whether you'd like to collaborate on a project, discuss opportunities, or simply share ideas — let's
+            connect.</p>
+          <div class="contact-details">
+            <a href="mailto:vishal20264@iiitd.ac.in" class="contact-detail-item"
+              style="text-decoration:none;color:var(--text-secondary);">
+              <span class="icon"><i class="fas fa-envelope"></i></span>
+              <span>vishal20264@iiitd.ac.in</span>
+            </a>
+            <a href="https://www.linkedin.com/in/vishal20264/" target="_blank" rel="noopener"
+              class="contact-detail-item" style="text-decoration:none;color:var(--text-secondary);">
+              <span class="icon"><i class="fab fa-linkedin-in"></i></span>
+              <span>linkedin.com/in/vishal20264</span>
+            </a>
+            <a href="https://github.com/vishal-20264" target="_blank" rel="noopener" class="contact-detail-item"
+              style="text-decoration:none;color:var(--text-secondary);">
+              <span class="icon"><i class="fab fa-github"></i></span>
+              <span>github.com/vishal-20264</span>
+            </a>
+            <a href="https://www.instagram.com/_.vishalbharti._" target="_blank" rel="noopener"
+              class="contact-detail-item" style="text-decoration:none;color:var(--text-secondary);">
+              <span class="icon"><i class="fab fa-instagram"></i></span>
+              <span>@_.vishalbharti._</span>
+            </a>
+          </div>
+        </div>
+        <!-- ===== CONTACT FORM — how messages reach you =====
+             Messages are delivered by Web3Forms (free, up to 250 a month).
+             1. Go to https://web3forms.com, enter the email you want messages sent to, and click
+                "Create Access Key". The key arrives in that inbox.
+             2. Paste the key between the quotes of data-web3forms-key below.
+             Until a key is set, "Send Message" opens the visitor's email app with the message
+             filled in, addressed to data-fallback-email. -->
+        <form class="contact-form animate-on-scroll" id="contactForm" novalidate
+          data-web3forms-key="b024d83c-3110-488e-abd9-5f7020301335"
+          data-fallback-email="vishal20264@iiitd.ac.in">
+          <!-- spam trap: hidden from people, bots tick it -->
+          <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell me about your idea..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            <span>Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-copyright">&copy; 2025 Vishal Bharti. Crafted with passion.</p>
+      <div class="footer-social">
+        <a href="mailto:vishal20264@iiitd.ac.in" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/vishal20264/" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+            class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/vishal-20264" target="_blank" rel="noopener" aria-label="GitHub"><i
+            class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/_.vishalbharti._" target="_blank" rel="noopener" aria-label="Instagram"><i
+            class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BACK TO TOP ==================== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Main Script -->
+  <script src="projects.js?v=10.8"></script>
+  <script src="media.js?v=1.0"></script>
+  <script src="script.js?v=8.0"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
+  <script src="tools.js?v=1.3" defer></script>
+  <script src="about.js?v=1.2" defer></script>
+  <script src="whatido.js?v=1.3" defer></script>
+</body>
+
+</html>

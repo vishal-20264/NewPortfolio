@@ -1,0 +1,753 @@
+/* ============================================================
+   Detail pages: workshops (workshop-*.html) and projects (project.html)
+   A quiet, editorial layout: big title, a row of details, the write-up, then the photos.
+   Colours come from styles.css / themes.css, so the page follows the light/dark mode and palette.
+   ============================================================ */
+.ws-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* top bar */
+.ws-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 3rem);
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ws-name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.ws-name span {
+  color: var(--accent);
+}
+
+.ws-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ws-bar-links a {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.ws-bar-links a:hover {
+  color: var(--accent);
+}
+
+.ws-bar-links a i {
+  margin-right: 0.3rem;
+  font-size: 0.85em;
+}
+
+.ws-theme {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-medium);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ws-theme:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* content column */
+.ws-main {
+  width: min(1760px, 100% - 2 * clamp(1rem, 4vw, 4.5rem));
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 6rem) 0 3rem;
+}
+
+.ws-kicker {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ws-title {
+  max-width: 26ch;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 3.8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* the row of details under the title */
+.ws-meta {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 1fr 1fr;
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.ws-meta p {
+  margin: 0;
+  font-size: clamp(0.92rem, 0.95vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ws-meta .ws-meta-lead {
+  font-size: clamp(1.15rem, 1.3vw, 1.4rem);
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+/* write-up */
+.ws-text {
+  max-width: 1000px;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.ws-text p {
+  margin: 0 0 1.15rem;
+  font-size: clamp(1rem, 1.15vw, 1.25rem);
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
+  color: var(--text-secondary);
+}
+
+/* photos: one large, then pairs */
+.ws-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.ws-photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-secondary);
+  cursor: zoom-in;
+}
+
+.ws-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ws-photo:hover img {
+  transform: scale(1.03);
+}
+
+.ws-photo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ws-photo--hero {
+  grid-column: 1 / -1;
+}
+
+.ws-photo--hero img {
+  aspect-ratio: 16 / 8;
+}
+
+/* footer */
+.ws-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.ws-foot a {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.ws-foot a:hover {
+  color: var(--accent);
+}
+
+.ws-foot a i {
+  margin-right: 0.35rem;
+}
+
+.ws-top {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-medium);
+  border-radius: 50%;
+  font-size: 1.1rem !important;
+}
+
+.ws-top i {
+  margin: 0 !important;
+}
+
+/* full-size viewer */
+.ws-viewer {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(8, 9, 10, 0.94);
+}
+
+.ws-viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+.ws-viewer::backdrop {
+  background: transparent;
+}
+
+.ws-viewer img {
+  max-width: calc(100vw - 8rem);
+  max-height: calc(100vh - 4rem);
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.ws-viewer-btn {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.ws-viewer-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.ws-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+.ws-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+.ws-close { right: 1.25rem; top: 1.25rem; }
+
+@media (max-width: 900px) {
+  .ws-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ws-meta,
+  .ws-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .ws-photo--hero img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .ws-text p {
+    text-align: left;
+  }
+
+  .ws-bar-links a span {
+    display: none;
+  }
+
+  .ws-viewer img {
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .ws-prev,
+  .ws-next {
+    top: auto;
+    bottom: 1.25rem;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Project pages (project.html) — extras on top of the layout above
+   ============================================================ */
+.pj-item {
+  margin: 0;
+  min-width: 0;
+}
+
+.pj-caption {
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--text-tertiary, var(--text-secondary));
+}
+
+.pj-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: #0d0e10;
+}
+
+/* the leading video never gets taller than the screen */
+.ws-photo--hero > .pj-video {
+  width: min(100%, calc(78vh * 16 / 9));
+  margin-inline: auto;
+}
+
+.pj-video iframe,
+.pj-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  background: #000;
+}
+
+/* links (publication, code, demo …) */
+.pj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.pj-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--accent-line, var(--border-medium));
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.pj-link:hover,
+.pj-link:focus-visible {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* projects without photos yet: a colour banner with the tagline */
+.pj-banner {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 6;
+  max-height: 55vh;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.5vw, 3.2rem);
+  font-style: italic;
+  color: #ffffff;
+}
+
+/* previous / next project */
+.pj-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.pj-next-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.pj-next-link.is-next {
+  text-align: right;
+}
+
+.pj-next-link:hover,
+.pj-next-link:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.pj-next-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.pj-next-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+  color: var(--text-primary);
+}
+
+.ws-viewer-caption {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  max-width: min(90vw, 760px);
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 600px) {
+  .pj-next {
+    grid-template-columns: 1fr;
+  }
+
+  .pj-next-link.is-next {
+    text-align: left;
+  }
+}
+
+.ws-photo--hero > .pj-caption {
+  text-align: center;
+}
+
+/* ---------- project heading: title, a row of details, then the write-up ---------- */
+.pj-title {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.9rem, 2.4vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* tagline | tags | Mentors: … | Collaborator: … — four equal columns, left-aligned */
+.pj-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.5rem, 2.6vw, 2.75rem);
+  max-width: 1320px;
+  margin-top: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+.pj-meta p {
+  margin: 0;
+  font-size: clamp(0.9rem, 0.92vw, 1rem);
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.pj-meta a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.pj-meta a:hover,
+.pj-meta a:focus-visible {
+  color: var(--text-primary);
+  text-decoration-color: currentColor;
+}
+
+.pj-text strong {
+  font-weight: 600;
+}
+
+.pj-meta .pj-meta-lead {
+  font-size: clamp(1.05rem, 1.15vw, 1.25rem);
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+/* the write-up: one narrow, justified column */
+.pj-text {
+  max-width: 820px;
+  margin-top: clamp(2.5rem, 4.5vw, 4.25rem);
+}
+
+.pj-text p {
+  margin: 0 0 1rem;
+  font-size: clamp(1rem, 1.02vw, 1.12rem);
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+  color: var(--text-primary);
+}
+
+.pj-text p:last-child {
+  margin-bottom: 0;
+}
+
+.pj-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (max-width: 900px) {
+  .pj-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pj-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .pj-text p {
+    text-align: left;
+  }
+}
+
+/* a bulleted list inside the write-up */
+.pj-list {
+  margin: 0 0 1.1rem;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.pj-list li {
+  display: list-item;
+  margin-bottom: 0.45rem;
+  font-size: clamp(1rem, 1.02vw, 1.12rem);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.pj-list li::marker {
+  color: var(--accent);
+}
+
+.pj-list strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* in a photo section, an odd last photo spans the full width instead of leaving a gap */
+.pj-section .ws-gallery > .pj-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* …but an upright photo stays half width, centred, so it isn't huge */
+.pj-section .ws-gallery > .pj-item:last-child:nth-child(odd):has(.is-portrait) {
+  justify-self: center;
+  width: calc(50% - clamp(0.375rem, 0.75vw, 0.625rem));
+}
+
+@media (max-width: 768px) {
+  .pj-section .ws-gallery > .pj-item:last-child:nth-child(odd):has(.is-portrait) {
+    width: 100%;
+  }
+}
+
+/* ---------- slide deck: every slide, one under another ---------- */
+.pj-deck {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.pj-deck[hidden] {
+  display: none;
+}
+
+.pj-deck-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.pj-slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.45);
+}
+
+.pj-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* a video from the deck, placed exactly where it was on the slide */
+.pj-slide-video {
+  position: absolute;
+  object-fit: fill;
+  background: transparent;
+}
+
+
+/* upright photos keep an upright frame */
+.ws-photo.is-portrait img {
+  aspect-ratio: 3 / 4;
+}
+
+/* extra sections on a project page (e.g. a workshop) */
+.pj-section {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-top: 1px solid var(--border-light);
+}
+
+.pj-section-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.pj-section-text {
+  max-width: 1120px;
+  margin: 0.9rem 0 0;
+  font-size: clamp(1rem, 1.15vw, 1.3rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.pj-section .ws-gallery {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* video preview: thumbnail + play button until clicked (the player loads on click) */
+.pj-video-cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #0d0e10;
+  cursor: pointer;
+}
+
+.pj-video-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.3s ease;
+}
+
+.pj-video-cover img.is-upright {
+  object-fit: contain;
+}
+
+.pj-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 6vw, 84px);
+  height: clamp(56px, 6vw, 84px);
+  border-radius: 50%;
+  background: rgba(10, 11, 12, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: clamp(1.1rem, 1.4vw, 1.6rem);
+  transform: translate(-50%, -50%);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.pj-play i {
+  margin-left: 0.15em;   /* the play triangle looks centred when nudged right */
+}
+
+.pj-video-cover:hover img,
+.pj-video-cover:focus-visible img {
+  transform: scale(1.03);
+  filter: brightness(0.9);
+}
+
+.pj-video-cover:hover .pj-play,
+.pj-video-cover:focus-visible .pj-play {
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.pj-video-cover:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* videos that start by themselves: no play button, the thumbnail shows until the player is ready */
+.pj-video.is-auto .pj-play {
+  display: none;
+}
+
+.pj-video.is-auto .pj-video-cover {
+  cursor: default;
+  pointer-events: none;
+}
+
+.pj-video.is-auto .pj-video-cover img {
+  transform: none;
+  filter: none;
+}
+
+.pj-video iframe.pj-video-player {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pj-video.is-playing iframe.pj-video-player {
+  opacity: 1;
+}
