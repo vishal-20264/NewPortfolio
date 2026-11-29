@@ -18,12 +18,13 @@
   <!-- same light/dark mode and colour palette as the main page -->
   <script>
     (function () {
-      var d = document.documentElement, mode = 'light', palette = 'classic';
+      var d = document.documentElement, mode = 'light';
+      // Colour palette is fixed. To try another, change 'forest' to a name from themes.css
+      var palette = 'forest';
       try {
-        var m = localStorage.getItem('vb-theme'), p = localStorage.getItem('vb-palette');
+        var m = localStorage.getItem('vb-theme');
         if (m === 'light' || m === 'dark') mode = m;
         else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) mode = 'dark';
-        if (p) palette = p;
       } catch (e) { }
       d.setAttribute('data-theme', mode);
       d.setAttribute('data-palette', palette);
@@ -31,7 +32,7 @@
   </script>
 
   <link rel="stylesheet" href="styles.css?v=11.0">
-  <link rel="stylesheet" href="themes.css?v=6.5">
+  <link rel="stylesheet" href="themes.css?v=6.6">
   <link rel="stylesheet" href="workshop.css?v=2.9">
 </head>
 

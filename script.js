@@ -153,19 +153,9 @@
   }
 
   /* ═══════════════════════════════════════════
-     3a. THEME — PALETTES + DAY / NIGHT
+     3a. THEME — DAY / NIGHT
+     (The colour palette is fixed to Forest in the <head> script of each page.)
      ═══════════════════════════════════════════ */
-  // `bg` / `accent` are only used to draw the swatches. Real colours live in themes.css.
-  const PALETTES = [
-    { id: 'classic', name: 'Classic', bg: '#ece5dd', accent: '#2d2d2d' },
-    { id: 'sand',    name: 'Sand',    bg: '#ece5dd', accent: '#8a6236' },
-    { id: 'ocean',   name: 'Ocean',   bg: '#e0e9ef', accent: '#1d6e8f' },
-    { id: 'forest',  name: 'Forest',  bg: '#e3e8da', accent: '#4a7336' },
-    { id: 'rose',    name: 'Rose',    bg: '#f0e2e3', accent: '#b23f58' },
-    { id: 'violet',  name: 'Violet',  bg: '#e7e3f1', accent: '#6545c8' },
-    { id: 'ember',   name: 'Ember',   bg: '#f0e3d6', accent: '#b8501c' }
-  ];
-
   function storageGet(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
@@ -176,15 +166,7 @@
   function initTheme() {
     const root = document.documentElement;
     const modeToggle = document.getElementById('modeToggle');
-    const paletteToggle = document.getElementById('paletteToggle');
-    const popover = document.getElementById('palettePopover');
-    const grid = document.getElementById('paletteGrid');
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    const modeOptions = popover ? popover.querySelectorAll('.mode-option') : [];
-
-    if (!PALETTES.some(function (p) { return p.id === root.getAttribute('data-palette'); })) {
-      root.setAttribute('data-palette', 'classic');
-    }
 
     function withTransition(fn) {
       root.classList.add('theme-switching');
@@ -195,17 +177,8 @@
 
     function syncUI() {
       const mode = root.getAttribute('data-theme');
-      const palette = root.getAttribute('data-palette');
       if (modeToggle) {
         modeToggle.setAttribute('aria-label', mode === 'dark' ? 'Switch to day mode' : 'Switch to night mode');
-      }
-      modeOptions.forEach(function (b) {
-        b.setAttribute('aria-checked', String(b.dataset.mode === mode));
-      });
-      if (grid) {
-        grid.querySelectorAll('.palette-swatch').forEach(function (b) {
-          b.setAttribute('aria-checked', String(b.dataset.palette === palette));
-        });
       }
       if (themeMeta) {
         themeMeta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg-primary').trim() || '#f5f0eb');
@@ -218,68 +191,9 @@
       syncUI();
     }
 
-    function setPalette(id) {
-      withTransition(function () { root.setAttribute('data-palette', id); });
-      storageSet('vb-palette', id);
-      syncUI();
-    }
-
-    // Build swatches
-    if (grid) {
-      PALETTES.forEach(function (p) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'palette-swatch';
-        btn.dataset.palette = p.id;
-        btn.setAttribute('role', 'radio');
-        btn.setAttribute('aria-label', p.name + ' palette');
-        const chip = document.createElement('span');
-        chip.className = 'swatch-chip';
-        chip.style.background = p.bg;
-        chip.style.setProperty('--chip-accent', p.accent);
-        const label = document.createElement('span');
-        label.textContent = p.name;
-        btn.appendChild(chip);
-        btn.appendChild(label);
-        btn.addEventListener('click', function () { setPalette(p.id); });
-        grid.appendChild(btn);
-      });
-    }
-
     if (modeToggle) {
       modeToggle.addEventListener('click', function () {
         setMode(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
-      });
-    }
-
-    modeOptions.forEach(function (b) {
-      b.addEventListener('click', function () { setMode(b.dataset.mode, true); });
-    });
-
-    // Popover open / close
-    function openPopover() {
-      popover.classList.add('open');
-      paletteToggle.setAttribute('aria-expanded', 'true');
-      const current = grid && grid.querySelector('[aria-checked="true"]');
-      if (current) current.focus({ preventScroll: true });
-    }
-    function closePopover(returnFocus) {
-      if (!popover.classList.contains('open')) return;
-      popover.classList.remove('open');
-      paletteToggle.setAttribute('aria-expanded', 'false');
-      if (returnFocus) paletteToggle.focus();
-    }
-
-    if (paletteToggle && popover) {
-      paletteToggle.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (popover.classList.contains('open')) closePopover(false); else openPopover();
-      });
-      document.addEventListener('click', function (e) {
-        if (!e.target.closest('#themeControls')) closePopover(false);
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closePopover(true);
       });
     }
 
