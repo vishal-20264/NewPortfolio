@@ -104,20 +104,24 @@ html[data-palette="ocean"] {
   --tag-bg-5: #dbe7ec;
 }
 
-/* Forest */
+/* Forest — "Moss and terracotta": moss-green main colour, terracotta accent */
 html[data-palette="forest"] {
-  --bg-primary: #f1f3ec;
-  --bg-secondary: #e3e8da;
-  --bg-nav: rgba(241, 243, 236, 0.92);
-  --bg-nav-solid: #f1f3ec;
-  --accent: #4a7336;
-  --accent-blue: #2e6440;
-  --accent-warm: #6f9a52;
-  --tag-bg-1: #dde6d0;
-  --tag-bg-2: #d2e5d7;
-  --tag-bg-3: #e6e4cf;
-  --tag-bg-4: #e8dccf;
-  --tag-bg-5: #dbe3d3;
+  --bg-primary: #f3efe6;
+  --bg-secondary: #e8e0d0;
+  --bg-nav: rgba(243, 239, 230, 0.92);
+  --bg-nav-solid: #f3efe6;
+  --text-primary: #23301d;
+  --text-secondary: #5e5b4e;
+  --text-tertiary: #8f8a7a;
+  --text-inverse: #f3efe6;
+  --accent: #3f5f32;
+  --accent-blue: #2f5a3a;
+  --accent-warm: #c2683f;
+  --tag-bg-1: #e4e2cf;
+  --tag-bg-2: #d9e3d1;
+  --tag-bg-3: #efdccb;
+  --tag-bg-4: #ead6cc;
+  --tag-bg-5: #e2ddd0;
 }
 
 /* Rose */
@@ -221,6 +225,11 @@ html[data-theme="dark"][data-palette="ocean"] {
 }
 
 html[data-theme="dark"][data-palette="forest"] {
+  /* night text (restated so the day-mode text colours above don't leak in) */
+  --text-primary: #f1ede8;
+  --text-secondary: #a9a6a2;
+  --text-tertiary: #77746f;
+  --text-inverse: #141414;
   --bg-primary: #11140f;
   --bg-secondary: #171b14;
   --bg-card: #1e231a;
@@ -228,7 +237,7 @@ html[data-theme="dark"][data-palette="forest"] {
   --bg-nav-solid: #11140f;
   --accent: #9fd17f;
   --accent-blue: #9fd5a9;
-  --accent-warm: #93bf74;
+  --accent-warm: #d98a62;
   --tag-bg-1: #242c1d;
   --tag-bg-2: #1c2c21;
   --tag-bg-3: #2b2a1c;
